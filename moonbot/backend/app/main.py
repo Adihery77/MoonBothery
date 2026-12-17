@@ -6,7 +6,7 @@ from .strategy import adaptive_signal
 
 app = FastAPI(title="MoonBothery API", version="0.2.0")
 # Native Android networking; browser CORS is not used.
-app.add_middleware(CORSMiddleware, allow_origins=[], allow_methods=[], allow_headers=[])
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST", "OPTIONS"], allow_headers=["*"], allow_credentials=False)
 state = {"running": False, "symbol": "BTCUSDT", "mode": "demo", "last_signal": None, "auto_trade": False}
 
 def auth(token: str | None):
