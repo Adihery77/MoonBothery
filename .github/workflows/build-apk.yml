@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "MoonBot-Android-Source.zip"
+      - "MoonBothery-source-stage2.zip"
       - ".github/workflows/build-apk.yml"
 
 permissions:
@@ -32,7 +32,7 @@ jobs:
 
       - name: Extract source
         run: |
-          unzip -q MoonBot-Android-Source.zip -d source
+          unzip -q MoonBothery-source-stage2.zip -d source
           PROJECT_DIR=$(find source -type f \( -name settings.gradle -o -name settings.gradle.kts \) -print -quit | xargs -r dirname)
           if [ -z "$PROJECT_DIR" ]; then
             echo "Android project not found"
